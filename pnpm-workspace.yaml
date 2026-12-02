@@ -7,6 +7,7 @@ packages:
   - "weighted-emitter/sol-programs/weighted-emitter/ts"
   - "weighted-emitter/ts/*"
   - "browser/*"
+  - "airpap-signer/*"
 
 strictPeerDependencies: false
 autoInstallPeers: false
@@ -35,6 +36,7 @@ catalog:
 
   # Effect.
   effect: 4.0.7
+  "@effect/platform-node": 4.0.7
 
   # React. A library lists react as a peer dependency and as a dev dependency.
   # autoInstallPeers is off, so the peer entry installs nothing, and a
@@ -46,6 +48,7 @@ catalog:
   optics-ts: 2.4.1
 
   # Solana.
+  "@solana/kit": 8.6.0
   "@solana/spl-token": 0.4.15
   "@solana/web3.js": 1.98.4
   borsh: 2.0.0
@@ -53,9 +56,6 @@ catalog:
   buffer: 6.0.3
   # web3.js v1 API and a GNU/Linux binding compatible with Ubuntu 22.04.
   litesvm: 0.2.0
-  # A peer dependency of @solana/codecs-strings, which @solana/spl-token pulls
-  # in. autoInstallPeers is off, so packages that use spl-token must list it.
-  fastestsmallesttextencoderdecoder: 1.0.22
 
 # jayson 4.x is a dependency of @solana/web3.js 1.x. These overrides replace
 # two of its outdated dependencies:
@@ -65,6 +65,8 @@ catalog:
 #   supports CommonJS. jayson only calls require("uuid").v4, which uuid 11
 #   still provides.
 overrides:
+  # Match the shared Node adapter internals to the pinned Effect release.
+  "@effect/platform-node>@effect/platform-node-shared": 4.0.7
   "jayson>@types/node": "catalog:"
   "jayson>uuid": 11.1.1
 
